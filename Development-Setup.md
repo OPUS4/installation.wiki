@@ -115,14 +115,9 @@ This script must be re-run on every system startup. Using upstart task is one op
 
 ```
 description "Compiling Opus4 release"
-
-start on started mountall
-
+start on filesystem
 task
-
-script
-        exec /home/jdoe/setup-opus4-dev.sh
-end script
+exec /home/soletan/setup-opus4-dev.sh
 ```
 
 Run this script manually _this time_:
