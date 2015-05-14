@@ -1,8 +1,8 @@
 # WIP: How to Set Up Development Environment
 
-> *Note!* This is just a proposal!
+> **Note!** This is just a proposal!
 
-> *WIP*: This setup has not been tested finally yet.
+> **WIP**: This setup has not been tested finally yet.
 
 ## Some Presumptions
 
@@ -16,32 +16,9 @@ Basic installation of Ubuntu 14.04 LTS isn't covered in detail here for there ar
 
 After installation open console e.g. by connecting over SSH logging in as **jdoe**. Execute this commands:
 
-### Install Software
-
 ```bash
 sudo apt-get install -V mysql-server apache2 php5-cli libapache2-mod-php5 php-pear php5-mysql php5-curl php5-dev php5-gd php5-mcrypt php5-mysql php5-xsl php-log openjdk-7-jdk
 ```
-
-### Configure Web Server
-
-```bash
-sudo nano /etc/apache2/apache2.conf
-```
-
-This is opening text editor for fixing missing or commented-out rule `ServerName`. You should set it to something eligible or use `localhost` or `example.local` for testing purposes.
-
-```bash
-sudo a2enmod rewrite php5
-```
-
-This enables modules of Apache supporting rewriting and PHP5.
-
-```bash
-sudo -s /var/local/opus4/opus4/apacheconf/opus4-2.4 /etc/apache2/sites-available/opus4.conf
-sudo a2ensite opus4
-```
-
-This is linking provided Apache configuration for enabling access on Opus4.
 
 ## Clone Repositories
 
@@ -143,4 +120,35 @@ script
         chmod 0755 /home/jdoe/setup-opus4-dev.sh
         exec /home/jdoe/setup-opus4-dev.sh
 end script
+```
+
+Run this script manually _this time_:
+
+```bash
+sudo start setup-opus4-dev
+```
+
+## Configure Web Server
+
+```bash
+sudo nano /etc/apache2/apache2.conf
+```
+
+This is opening text editor for fixing missing or commented-out rule `ServerName`. You should set it to something eligible or use `localhost` or `example.local` for testing purposes:
+
+```
+ServerName localhost
+```
+
+Next enable Apache modules supporting URL rewriting and PHP5:
+
+```bash
+sudo a2enmod rewrite php5
+```
+
+Now link provided Apache configuration for enabling web access on Opus4:
+
+```bash
+sudo -s /var/local/opus4/opus4/apacheconf/opus4-2.4 /etc/apache2/sites-available/opus4.conf
+sudo a2ensite opus4
 ```
