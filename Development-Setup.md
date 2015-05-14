@@ -17,7 +17,7 @@ Basic installation of Ubuntu 14.04 LTS isn't covered in detail here for there ar
 After installation open console e.g. by connecting over SSH logging in as **jdoe**. Execute this commands:
 
 ```bash
-sudo apt-get install -V mysql-server apache2 php5-cli libapache2-mod-php5 php-pear php5-mysql php5-curl php5-dev php5-gd php5-mcrypt php5-mysql php5-xsl php-log openjdk-7-jdk
+sudo apt-get install -V git mysql-server apache2 php5-cli libapache2-mod-php5 php-pear php5-mysql php5-curl php5-dev php5-gd php5-mcrypt php5-mysql php5-xsl php-log openjdk-7-jdk
 ```
 
 ## Clone Repositories
@@ -107,6 +107,12 @@ find "$BASE/"opus4/workspace/ | xargs chmod a+w
         ln -s opus4/workspace                          "$BASE/"workspace
 ```
 
+Make it executable by running:
+
+```bash
+chmod 0755 /home/jdoe/setup-opus4-dev.sh
+```
+
 This script must be re-run on every system startup. Using upstart task is one option for achieving this. Write following content to file **/etc/init/setup-opus4-dev.conf** *(requiring root access)*.
 
 ```
@@ -117,7 +123,6 @@ start on started mountall
 task
 
 script
-        chmod 0755 /home/jdoe/setup-opus4-dev.sh
         exec /home/jdoe/setup-opus4-dev.sh
 end script
 ```
