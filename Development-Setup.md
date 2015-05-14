@@ -6,15 +6,15 @@
 
 ## Some Presumptions
 
-* This tutorial presumes to have non-privileged user *jdoe* in Ubuntu to be set up.
+* This tutorial presumes to have non-privileged user **jdoe** in Ubuntu to be set up.
 
 ## Install Ubuntu
 
-Basic installation of Ubuntu 14.04 LTS isn't covered in detail here for there are many existing tutorials on this. Basically this tutorial has been tested with [Server edition of Ubuntu](http://www.ubuntu.com/server). On installing Ubuntu a non-privileged user called *jdoe* should be created. Of course, the user might get any different username, but then you need to adopt all occurrences of *jdoe* in this tutorial accordingly.
+Basic installation of Ubuntu 14.04 LTS isn't covered in detail here for there are many existing tutorials on this. Basically this tutorial has been tested with [Server edition of Ubuntu](http://www.ubuntu.com/server). On installing Ubuntu a non-privileged user called **jdoe** should be created. Of course, the user might get any different username, but then you need to adopt all occurrences of **jdoe** in this tutorial accordingly.
 
 ## Install All Software Requirements
 
-After installation open console e.g. by connecting over SSH logging in as *jdoe*. Execute this commands:
+After installation open console e.g. by connecting over SSH logging in as **jdoe**. Execute this commands:
 
 ### Install Software
 
@@ -56,7 +56,7 @@ You probably want to create forks of repositories on github.com first for clonin
 * https://github.com/opus4/installation
 * https://github.com/opus4/search
 
-This tutorial presumes GitHub user *johndoe* having forked and renamed those repositories now being available under:
+This tutorial presumes GitHub user **johndoe** having forked and renamed those repositories now being available under:
 
 * https://github.com/johndoe/opus4-application
 * https://github.com/johndoe/opus4-framework
@@ -65,7 +65,7 @@ This tutorial presumes GitHub user *johndoe* having forked and renamed those rep
 
 ### Cloning
 
-In your Ubuntu installation run these commands as user *jdoe*:
+In your Ubuntu installation run these commands as user **jdoe**:
 
 ```bash
 mkdir ~/repos
@@ -78,7 +78,7 @@ git clone https://github.com/johndoe/opus4-search search
 
 ## Simulating Release
 
-The following script is creating live compilation similar to Opus4 release tar balls from files in cloned repositories. It's been written to file */home/jdoe/setup-opus4-dev.sh*.
+The following script is creating live compilation similar to Opus4 release tar balls from files in cloned repositories. It's been written to file **/home/jdoe/setup-opus4-dev.sh**.
 
 ```bash
 #!/bin/bash
@@ -130,7 +130,7 @@ find "$BASE/"opus4/workspace/ | xargs chmod a+w
         ln -s opus4/workspace                          "$BASE/"workspace
 ```
 
-This script must be re-run on every system startup. Using upstart task is one option for achieving this. Write following content to file */etc/init/setup-opus4-dev.conf* _(requiring root access)_.
+This script must be re-run on every system startup. Using upstart task is one option for achieving this. Write following content to file **/etc/init/setup-opus4-dev.conf** *(requiring root access)*.
 
 ```
 description "Compiling Opus4 release"
