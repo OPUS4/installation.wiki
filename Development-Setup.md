@@ -14,15 +14,13 @@ Basic installation of Ubuntu 14.04 LTS isn't covered in detail here for there ar
 
 ## Install All Software Requirements
 
-After installation open console e.g. by connecting over SSH logging in as **jdoe**. Execute this commands:
+After installation open console e.g. by connecting over SSH logging in as **jdoe**. Execute this command:
 
 ```bash
 sudo apt-get install -V git mysql-server apache2 php5-cli libapache2-mod-php5 php-pear php5-mysql php5-curl php5-dev php5-gd php5-mcrypt php5-mysql php5-xsl php-log openjdk-7-jdk
 ```
 
 ## Clone Repositories
-
-Next repositories provided on github.com are cloned locally.
 
 ### Forking
 
@@ -55,7 +53,7 @@ git clone https://github.com/johndoe/opus4-search search
 
 ## Simulating Release
 
-The following script is creating live compilation similar to Opus4 release tar balls from files in cloned repositories. It's been written to file **/home/jdoe/setup-opus4-dev.sh**.
+The following script is creating live compilation similar to Opus4 release tarballs from files in cloned repositories. It's been written to file **/home/jdoe/setup-opus4-dev.sh**.
 
 ```bash
 #!/bin/bash
