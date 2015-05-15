@@ -157,6 +157,15 @@ Try restarting Apache2:
 sudo service apache2 restart
 ```
 
+## Integrating Test Data
+
+> **TODO** Include test data with any existing repository or find a way for integrating it separately.
+
 ## Running Opus4 Installer
 
-TODO.
+Installer of Opus4 may be invoked now.
+
+```bash
+cd /var/local/opus4/install
+sudo ./install.sh ubuntu
+```
