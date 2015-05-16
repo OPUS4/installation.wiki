@@ -62,7 +62,6 @@ REPOS=/home/jdoe/repos
 BASE=/var/local/opus4
 
 mkdir -p "$BASE/"{install,libs,opus4,releases,solrconfig,testdata}
-mkdir -p "$BASE/"testdata/{fulltexts,sql}
 
 link()
 {
@@ -95,8 +94,6 @@ link "$REPOS/framework/library/Opus/"               "$BASE/"opus4/library/Opus
         ln -s ../../libs/ZendFramework/library/Zend "$BASE/"opus4/library/Zend
 
 link "$REPOS/search/"                               "$BASE/"solrconfig
-#link "$REPOS/currently.missing/tests/fulltexts/"    "$BASE/"testdata/fulltexts
-#link "$REPOS/currently.missing/tests/sql/"          "$BASE/"testdata/sql
 
 
 find "$BASE/"opus4/workspace/ | xargs chmod a+w
@@ -156,10 +153,6 @@ Try restarting Apache2:
 ```bash
 sudo service apache2 restart
 ```
-
-## Integrating Test Data
-
-> **TODO** Include test data with any existing repository or find a way for integrating it separately.
 
 ## Running Opus4 Installer
 
